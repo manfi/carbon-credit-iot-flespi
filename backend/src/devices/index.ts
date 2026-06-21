@@ -1,0 +1,1 @@
+export { registerNewDevice } from './deviceService.js';

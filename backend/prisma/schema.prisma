@@ -1,0 +1,29 @@
+// prisma/schema.prisma
+
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+model Device {
+  id        String   @id @default(uuid())
+  name      String
+  type      String
+  createdAt DateTime @default(now())
+  credits   Credit[] // Relational array linking a device to its minted credits
+}
+
+model Credit {
+  id        String   @id @default(uuid())
+  amount    Float    // Represents metric tons of CO2 offset (e.g., 1.5)
+  status    String   // "AVAILABLE" or "RETIRED"
+  createdAt DateTime @default(now())
+
+  // Relations
+  deviceId  String
+  device    Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+}

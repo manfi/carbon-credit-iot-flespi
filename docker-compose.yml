@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: iot_postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret_pass
+      POSTGRES_DB: core_metadata
+    ports:
+      - "5432:5432"
+
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    container_name: iot_timescaledb
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret_pass
+      POSTGRES_DB: telemetry_data
+    ports:
+      - "5433:5432"
